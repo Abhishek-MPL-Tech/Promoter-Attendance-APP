@@ -1,0 +1,19 @@
+{
+  "name": "Promoter Attendance",
+  "short_name": "Attendance",
+  "description": "Promoter GPS and Selfie Attendance",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF7EF",
+  "theme_color": "#F28C28",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
