@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F28C28">
+  <meta name="description" content="Promoter Attendance">
+  <title>Promoter Attendance</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff7ef;
+      color: #333;
+    }
+    header {
+      background: #F28C28;
+      color: white;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19px;
+      font-weight: bold;
+    }
+    header img { width: 42px; height: 42px; }
+    #install {
+      margin: 12px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #F28C28;
+      color: white;
+      font-weight: bold;
+    }
+    main {
+      height: calc(100dvh - 75px);
+      background: white;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icon.svg" alt="">
+    Promoter Attendance
+  </header>
+
+  <button id="install" hidden>Install App</button>
+
+  <main>
+    <iframe
+      src="https://script.google.com/macros/s/AKfycby0EKq7yjOzcBbSAlp2RjpViSdBgDjZuKg9HhAuY0gmRB_MYQyXSGWoPgYP7CQDiLp1VA/exec"
+      allow="geolocation; camera"
+      title="Promoter Attendance">
+    </iframe>
+  </main>
+
+  <script>
+    let installPrompt;
+
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      installPrompt = event;
+      document.getElementById('install').hidden = false;
+    });
+
+    document.getElementById('install').addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      document.getElementById('install').hidden = true;
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
