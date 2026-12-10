@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulsetrack-v4';
+const CACHE_NAME = 'pulsetrack-v5';
 
 const FILES_TO_CACHE = [
   './',
