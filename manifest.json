@@ -1,8 +1,9 @@
 {
+  "id": "./",
   "name": "PulseTrack by Distri Pulse",
   "short_name": "PulseTrack",
-  "description": "PulseTrack - Filed Attendance and Activity Management",
-  "start_url": "./index.html",
+  "description": "Field Attendance and Activity Management",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFF7EF",
@@ -10,8 +11,8 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "Distri-Pulse-Logo.png",
-      "sizes": "any",
+      "src": "./Distri-Pulse-Logo.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
