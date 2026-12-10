@@ -1,7 +1,7 @@
 {
-  "name": "Promoter Attendance",
-  "short_name": "Attendance",
-  "description": "Promoter GPS and Selfie Attendance",
+  "name": "PulseTrack by Distri Pulse",
+  "short_name": "PulseTrack",
+  "description": "PulseTrack - Filed Attendance and Activity Management",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
